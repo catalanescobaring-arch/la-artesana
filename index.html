@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Artesana · Catálogo</title>
+<meta name="claude:search" content="Catálogo en línea de una marca guatemalteca de piezas artesanales de cuero y tejido típico. Muestra productos con foto, precio en quetzales y colores, con filtros por categoría, búsqueda y un botón para pedir cada pieza por WhatsApp. Diseño en azul cielo y champagne con patrón floral dibujado a mano. Es como una tienda en línea sencilla o un catálogo de productos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana, hogareña y elegante, como la marca (cariño, delicadeza, calidad)
+   IDEA: una etiqueta colgante de La Artesana: champagne, cordón, flor dibujada a mano
+   PICTURE: el logo alternativo floral grande sobre el patrón de la marca, en azul cielo
+   COLOUR and TYPE: azul cielo dominante, champagne de fondo, naranja zanahoria como acento; Jost (por Hypatia) + Yellowtail (por Alkaline)
+   LAYOUT: cabecera, portada, catálogo con filtros, historia, cómo comprar, pie */
+:root{color-scheme:light dark;
+--azul:#95B6CB;--champ:#FAE6CB;--musgo:#908735;--zana:#F2652D;--amar:#F9AF1D;--rosa:#F1A2C3;
+--bg:light-dark(#FFF8EE,#18232b);--card:light-dark(#ffffff,#22313b);--ink:light-dark(#22323d,#FAE6CB);
+--soft:light-dark(#5b6b76,#c9d6de);--line:light-dark(#ecdcc4,#33444f);--band:light-dark(#FAE6CB,#1f2d36);--hero:light-dark(#95B6CB,#2c4453)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Avenir Next",Avenir,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:500;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.script{font-family:Yellowtail,"Brush Script MT",cursive;font-weight:400}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--zana);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:10px max(5vw,16px)}
+header .brand img{height:56px;width:auto}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:16px}
+header nav a:hover{background:var(--band)}
+.dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lt{display:none}:root:not([data-theme=light]) .dk{display:block}}
+:root[data-theme=dark] .lt{display:none}:root[data-theme=dark] .dk{display:block}
+@media(max-width:560px){header nav a:not(.go){display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="La Artesana, inicio">
+      <img class="lt" src="img/logo-azul.png" alt="La Artesana">
+      <img class="dk" src="img/logo-champagne.png" alt="La Artesana">
+    </a>
+    <nav aria-label="Secciones">
+      <a class="go" href="#catalogo">Catálogo</a>
+      <a href="#historia">Nuestra historia</a>
+      <a href="#comprar">Cómo comprar</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--hero);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/patron-champagne.webp) center/900px auto repeat;opacity:.38}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,54px);color:#1c2a33}
+.hero h1 .script{display:block;font-size:1.15em;color:#fff;margin-bottom:6px}
+.hero p{max-width:34em;color:#22323d;font-size:18px;margin:18px 0 26px}
+.hero .tag{justify-self:center;width:min(100%,380px);background:var(--champ);border-radius:46% 46% 22px 22px/36% 36% 22px 22px;padding:clamp(22px,4vw,40px);box-shadow:0 22px 40px -18px rgba(20,40,55,.45);position:relative;rotate:3deg}
+.hero .tag::before{content:"";position:absolute;top:18px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--hero);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.hero .tag img{margin-top:18px}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--zana);color:#fff;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+.cta:hover{filter:brightness(1.06)}
+.cta.ghost{background:transparent;color:#1c2a33;box-shadow:inset 0 0 0 2px #1c2a33}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero .tag{width:min(78%,300px);order:-1}}
+</style>
+<section class="hero band" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1><span class="script">Hecho a mano,</span>piezas de cuero y tejido con raíz guatemalteca</h1>
+      <p>Carteras, billeteras y accesorios creados pieza por pieza, con la tradición y el cariño de una familia de artesanos.</p>
+      <div class="row">
+        <a class="cta" href="#catalogo">Ver catálogo</a>
+        <a class="cta ghost" id="heroWa" href="#">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+    <div class="tag"><img src="img/alt-azul.webp" alt="Logo floral de La Artesana" width="648" height="700"></div>
+  </div>
+</section>
+
+<style>
+#catalogo h2{font-size:clamp(32px,4vw,44px)}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.cat-head p{margin:6px 0 0;color:var(--soft)}
+.search{position:relative;width:min(100%,320px)}
+.search input{width:100%;min-height:48px;padding:10px 16px 10px 44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chips button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:16px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(16px,2vw,26px)}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 14px 30px -24px rgba(20,40,55,.5)}
+.ph{position:relative;aspect-ratio:1/1;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:url(img/patron-champagne.webp) center/520px auto;opacity:.32}
+.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:var(--champ);color:#22323d;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px}
+.badge.out{background:#22323d;color:var(--champ)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:20px}
+.body p{margin:0;color:var(--soft);font-size:16px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.price{font-size:22px;font-weight:600;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18)}
+.card .cta{justify-content:center;width:100%;margin-top:6px}
+.card .cta[aria-disabled=true]{background:var(--line);color:var(--soft);pointer-events:none}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--soft)}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:12px 12px 14px;gap:6px}.body h3{font-size:17px}.body p{font-size:14px}.price{font-size:18px}.dots i{width:14px;height:14px}.card .cta{padding:10px 8px;font-size:15px;text-align:center;line-height:1.2}.ph::before{background-size:300px auto}}
+.note{font-size:14px;color:var(--soft);margin:18px 0 0}
+</style>
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <div class="cat-head">
+      <div>
+        <h2>Catálogo</h2>
+        <p>Toca <b>Pedir por WhatsApp</b> y te respondemos con disponibilidad y forma de entrega.</p>
+      </div>
+      <label class="search"><span hidden>Buscar</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar un producto" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Productos, precios e ilustraciones de ejemplo: se reemplazan por los productos y fotos reales de La Artesana.</p>
+  </div>
+</section>
+
+<style>
+.story{background:var(--band)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.story .seal{aspect-ratio:1;border-radius:50%;background:var(--hero);display:grid;place-items:center;position:relative;overflow:hidden;max-width:360px;width:100%;justify-self:center}
+.story .seal::before{content:"";position:absolute;inset:0;background:url(img/patron-champagne.webp) center/600px auto;opacity:.35}
+.story .seal img{position:relative;width:42%}
+.story h2{font-size:clamp(32px,4vw,44px);margin-bottom:16px}
+.story p{max-width:36em;margin:0 0 14px}
+@media(max-width:720px){.story .wrap{grid-template-columns:1fr}.story .seal{max-width:220px}}
+</style>
+<section class="band story" id="historia">
+  <div class="wrap">
+    <div class="seal"><img src="img/mark-champagne.png" alt="" width="191" height="260"></div>
+    <div>
+      <h2>Una tradición familiar que se volvió marca</h2>
+      <p>La Artesana nació de un sueño de niña. Me encantaba hacer carteras en miniatura para mis muñecas, tomando como base lo que había visto hacer a mi familia toda mi vida. Así fue como, a los 16 años, me di cuenta de que lo que hacía mi familia era un verdadero arte, y decidí que yo me encargaría de compartirlo con el resto del mundo.</p>
+      <p>La marca nació formalmente durante la pandemia del Covid-19. Comenzamos vendiendo kits de mascarillas típicas, después de que un cliente nos pidiera más de 500 mascarillas. En los años siguientes nos fuimos dando a conocer y crecimos muchísimo, con más productos y más ventas, hasta llegar a competir en un mercado más grande.</p>
+      <p>Hoy estamos trabajando para exportar nuestras piezas a muchas más regiones y dejar una huella de Guatemala alrededor del mundo. Con cada producto buscamos unir status y estilo con tradición, y dar a conocer la riqueza cultural de nuestro país a través de los tejidos.</p>
+      <p class="script" style="font-size:28px;margin-top:18px">Shirley Gutiérrez, fundadora</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:28px;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--azul);padding-top:16px}
+.steps li:nth-child(2){border-color:var(--amar)}.steps li:nth-child(3){border-color:var(--rosa)}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft)}
+#comprar h2{font-size:clamp(32px,4vw,44px)}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="comprar">
+  <div class="wrap">
+    <h2>Cómo comprar</h2>
+    <ol class="steps">
+      <li><h3>Elige tu pieza</h3><p>Explora el catálogo y toca “Pedir por WhatsApp” en el producto que te guste.</p></li>
+      <li><h3>Confirmamos contigo</h3><p>Te respondemos con disponibilidad, colores y la forma de pago y entrega.</p></li>
+      <li><h3>Recíbela</h3><p>Coordinamos la entrega y tu pieza hecha a mano llega a tus manos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+footer{background:var(--hero);color:#1c2a33;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;background:url(img/patron-champagne.webp) center/700px auto;opacity:.3}
+footer .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer img{width:min(260px,70vw)}
+footer p{margin:6px 0 0}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <img src="img/logo-champagne.png" alt="La Artesana" width="856" height="388">
+    <div>
+      <p class="script" style="font-size:28px;color:#fff">Hecho en Guatemala</p>
+      <p>Pedidos por WhatsApp: <span id="waText"></span></p>
+      <p><a class="cta" id="footWa" href="#" style="margin-top:10px">Escríbenos</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ======= DATOS QUE SE EDITAN ======= */
+const WHATSAPP = "50258141309";  /* número con código de país */
+const PRODUCTOS = [
+  {nombre:"Cartera Flor de Tejido", categoria:"Carteras", precio:450, descripcion:"Cuero con frente de tejido típico y asa corta.", colores:["#7a4a2b","#95B6CB"], dibujo:"bolso", fondo:"#95B6CB", nuevo:true},
+  {nombre:"Bolsa Tote Mercado", categoria:"Carteras", precio:520, descripcion:"Amplia y resistente, para el día a día.", colores:["#a8693d","#2b2b2b"], dibujo:"tote", fondo:"#F9AF1D"},
+  {nombre:"Billetera Clásica", categoria:"Billeteras", precio:175, descripcion:"Cuero curtido, ocho ranuras y espacio para billetes.", colores:["#7a4a2b","#2b2b2b","#b5813f"], dibujo:"billetera", fondo:"#F1A2C3"},
+  {nombre:"Monedero Bordado", categoria:"Billeteras", precio:95, descripcion:"Pequeño, con cierre y detalle bordado a mano.", colores:["#F2652D","#95B6CB"], dibujo:"monedero", fondo:"#908735"},
+  {nombre:"Cinturón Trenzado", categoria:"Cinturones", precio:210, descripcion:"Hebilla de metal y cuero trenzado a mano.", colores:["#7a4a2b","#2b2b2b"], dibujo:"cinturon", fondo:"#F2652D"},
+  {nombre:"Cosmetiquera Huipil", categoria:"Accesorios", precio:140, descripcion:"Con tejido típico y forro interior lavable.", colores:["#F1A2C3","#F9AF1D"], dibujo:"cosmetiquera", fondo:"#95B6CB"},
+  {nombre:"Llavero Flor", categoria:"Accesorios", precio:45, descripcion:"Flor de cuero recortada y pintada a mano.", colores:["#F2652D","#F1A2C3","#F9AF1D"], dibujo:"llavero", fondo:"#F9AF1D"},
+  {nombre:"Porta Pasaporte", categoria:"Accesorios", precio:160, descripcion:"Para viajar con estilo; grabado opcional.", colores:["#7a4a2b","#908735"], dibujo:"pasaporte", fondo:"#F1A2C3", agotado:true}
+];
+/* =================================== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const q=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const money=n=>"Q"+Number(n).toLocaleString("es-GT",{minimumFractionDigits:0,maximumFractionDigits:2});
+const wa=t=>"https://wa.me/"+WHATSAPP.replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+
+const sh="rgba(0,0,0,.16)",hi="rgba(255,255,255,.28)",st="rgba(250,230,203,.9)";
+const D={
+ bolso:c=>`<ellipse cx="100" cy="168" rx="58" ry="7" fill="${sh}"/><path d="M70 74q30-44 60 0" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><rect x="46" y="72" width="108" height="92" rx="16" fill="${c}"/><rect x="58" y="88" width="84" height="48" rx="6" fill="#F2652D"/><path d="M58 100h84M58 112h84M58 124h84" stroke="#F9AF1D" stroke-width="5" stroke-dasharray="7 5"/><rect x="46" y="72" width="108" height="12" rx="6" fill="${hi}"/><path d="M54 152h92" stroke="${st}" stroke-width="2" stroke-dasharray="4 4"/>`,
+ tote:c=>`<ellipse cx="100" cy="172" rx="62" ry="7" fill="${sh}"/><path d="M72 66v-14q28-26 56 0v14" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M50 64h100l-8 104H58z" fill="${c}"/><path d="M50 64h100l-2 20H52z" fill="${hi}"/><path d="M60 78h80" stroke="${st}" stroke-width="2" stroke-dasharray="4 4"/><path d="M100 64v104" stroke="${sh}" stroke-width="3"/>`,
+ billetera:c=>`<ellipse cx="100" cy="150" rx="62" ry="7" fill="${sh}"/><rect x="42" y="66" width="116" height="80" rx="10" fill="${c}"/><path d="M42 66h116v26H42z" fill="${hi}"/><rect x="58" y="56" width="40" height="22" rx="3" fill="#F9AF1D" transform="rotate(-6 78 67)"/><path d="M50 74h100v64H50z" fill="none" stroke="${st}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="150" cy="106" r="6" fill="#F9AF1D"/>`,
+ monedero:c=>`<ellipse cx="100" cy="152" rx="48" ry="6" fill="${sh}"/><path d="M56 82h88l-6 60q-38 10-76 0z" fill="${c}"/><path d="M56 82h88" stroke="#d9d0c0" stroke-width="7"/><path d="M144 82l10 12" stroke="#d9d0c0" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="114" r="14" fill="#F1A2C3"/><circle cx="100" cy="114" r="5" fill="#F9AF1D"/><path d="M80 114h-10M130 114h-10" stroke="#F1A2C3" stroke-width="5" stroke-linecap="round"/>`,
+ cinturon:c=>`<ellipse cx="100" cy="158" rx="66" ry="8" fill="${sh}"/><path d="M28 112q72-40 144 0" fill="none" stroke="${c}" stroke-width="22"/><path d="M28 112q72-40 144 0" fill="none" stroke="${st}" stroke-width="2" stroke-dasharray="6 6"/><rect x="88" y="74" width="34" height="30" rx="6" fill="none" stroke="#e2c58a" stroke-width="6"/><path d="M105 76v26" stroke="#e2c58a" stroke-width="4"/>`,
+ cosmetiquera:c=>`<ellipse cx="100" cy="156" rx="60" ry="7" fill="${sh}"/><path d="M46 78q54-10 108 0l-6 70q-48 8-96 0z" fill="${c}"/><path d="M50 98h100M50 116h100M50 134h100" stroke="#F2652D" stroke-width="7"/><path d="M50 107h100M50 125h100" stroke="#95B6CB" stroke-width="4"/><path d="M46 78q54-10 108 0" stroke="#7a4a2b" stroke-width="8" fill="none"/><circle cx="150" cy="80" r="6" fill="#e2c58a"/>`,
+ llavero:c=>`<ellipse cx="100" cy="168" rx="34" ry="5" fill="${sh}"/><circle cx="100" cy="52" r="16" fill="none" stroke="#d9d0c0" stroke-width="6"/><path d="M100 68v22" stroke="#7a4a2b" stroke-width="6"/>${[0,72,144,216,288].map(a=>`<circle cx="${100+28*Math.cos(a*Math.PI/180-1.57)}" cy="${122+28*Math.sin(a*Math.PI/180-1.57)}" r="20" fill="${c}"/>`).join("")}<circle cx="100" cy="122" r="12" fill="#F9AF1D"/>`,
+ pasaporte:c=>`<ellipse cx="100" cy="160" rx="46" ry="6" fill="${sh}"/><rect x="62" y="46" width="76" height="108" rx="8" fill="${c}"/><path d="M62 46h14v108H62z" fill="${hi}"/><path d="M84 58h46v84H84z" fill="none" stroke="${st}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="107" cy="96" r="12" fill="none" stroke="#e2c58a" stroke-width="3"/>`
+};
+const art=p=>p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`:
+ `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(p.nombre)}">${(D[p.dibujo]||D.bolso)(esc(p.colores?.[0]||"#7a4a2b"))}</svg>`;
+
+const cats=["Todo",...new Set(PRODUCTOS.map(p=>p.categoria))];
+let cat="Todo",term="";
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),inp=document.getElementById("q");
+try{const s=sessionStorage.getItem("la-cat");if(s&&cats.includes(s))cat=s}catch(e){}
+
+function drawChips(){chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function drawGrid(){
+  const t=q(term);
+  const list=PRODUCTOS.filter(p=>(cat==="Todo"||p.categoria===cat)&&(!t||q(p.nombre+" "+p.descripcion+" "+p.categoria).includes(t)));
+  grid.innerHTML=list.length?list.map(p=>`<article class="card">
+    <div class="ph" style="background:${esc(p.fondo||"#95B6CB")}">${p.agotado?'<span class="badge out">Agotado</span>':p.nuevo?'<span class="badge">Nuevo</span>':""}${art(p)}</div>
+    <div class="body"><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p>
+      <div class="meta"><span class="price">${money(p.precio)}</span><span class="dots" aria-label="Colores disponibles">${(p.colores||[]).map(c=>`<i style="background:${esc(c)}"></i>`).join("")}</span></div>
+      <a class="cta" ${p.agotado?'aria-disabled="true"':""} href="${wa(`Hola, me interesa: ${p.nombre} (${money(p.precio)}). ¿Está disponible?`)}" target="_blank" rel="noopener">${p.agotado?"Agotado por ahora":"Pedir por WhatsApp"}</a>
+    </div></article>`).join(""):`<p class="empty">No encontramos productos con “${esc(term)}”. Prueba otra palabra o elige “Todo”.</p>`;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;try{sessionStorage.setItem("la-cat",cat)}catch(e){}drawChips();drawGrid()});
+inp.addEventListener("input",()=>{term=inp.value;drawGrid()});
+
+const hola=wa("Hola, vi el catálogo de La Artesana y me gustaría hacer una consulta.");
+for(const id of ["heroWa","footWa"]){const a=document.getElementById(id);a.href=hola;a.target="_blank";a.rel="noopener"}
+document.getElementById("waText").textContent=WHATSAPP?"+502 5814 1309":"(número por confirmar)";
+drawChips();drawGrid();
+}
+</script>
+</body>
+</html>
